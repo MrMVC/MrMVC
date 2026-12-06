@@ -4,32 +4,41 @@ on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/github_analytics.py
+      - .github/workflows/github-analytics.yml
 
 permissions:
   contents: write
 
+concurrency:
+  group: mrmvc-analytics
+  cancel-in-progress: false
+
 jobs:
   analytics:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-
-      - name: Generate analytics
-        uses: stats-organization/github-readme-stats-action@v2
+      - uses: actions/setup-python@v6
         with:
-          card: stats
-          options: username=MrMVC&show_icons=true&hide_border=true&hide_rank=true&bg_color=09070F&title_color=A855F7&text_color=E9D5FF&icon_color=D946EF
-          path: assets/github-analytics.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
+          python-version: "3.13"
+      - name: Validate generator
+        run: python scripts/github_analytics.py --self-test
+      - name: Generate aggregate analytics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/github_analytics.py
       - name: Save analytics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/github-analytics.svg
           if ! git diff --cached --quiet; then
-            git commit -m "Update GitHub Analytics"
+            git commit -m "Update MrMVC Developer Analytics"
+            git pull --rebase origin main
             git push
           fi
