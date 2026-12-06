@@ -44,7 +44,7 @@ intelligent automation solutions.
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=MrMVC&show_icons=true&hide_border=true&hide_rank=true&bg_color=09070F&title_color=A855F7&text_color=E9D5FF&icon_color=D946EF" width="50%" />
+<img src="./assets/github-analytics.svg" alt="MrMVC GitHub Analytics" width="50%" />
 
 </div>
 
