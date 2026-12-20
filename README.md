@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="./mrmvc-matrix.svg" alt="MrMVC" width="100%" />
@@ -12,16 +13,24 @@
 
 ### 01 / About
 
-Independent developer based in Vienna, Austria.
+Independent developer based in Vienna, Austria,
+with **3+ years of experience in software development
+and artificial intelligence.**
 
 Passionate about building modern digital experiences,
-exploring artificial intelligence and developing
-intelligent automation solutions.
+developing intelligent systems and transforming emerging
+technologies into practical, scalable solutions.
+
+My approach combines technical innovation with economic
+efficiency — maximizing performance and business value
+while minimizing computational costs and resource consumption.
 
 **Current focus**
 
 - Web Development & Modern Interfaces
-- AI Solutions & Workflow Automation
+- Artificial Intelligence & Autonomous Systems
+- Intelligent Workflow Automation
+- Cost-Efficient AI Architectures
 - Creative Engineering & AI Video Production
 
 ---
